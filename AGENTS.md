@@ -26,6 +26,9 @@ No justfile/Makefile — all automation lives in `flake.nix`. Root floor: `go 1.
 
 The dev shell (`nix develop`) sets `GOWORK=off` and ships Go 1.27.x, golangci-lint, gopls, and trash-cli. Flake checks deliberately build the root with `go_1_27` to enforce the root consumer floor.
 
+- Plain `buildflow` is the canonical gate (`--dry-run --verbose` first); never overlap two
+  full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ## Code Organization
 
 ```
